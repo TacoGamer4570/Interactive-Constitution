@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Constitution, Annotated — Interactive Case Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf8f3;
+    --paper-2:#f3efe6;
+    --ink:#1c1a17;
+    --ink-soft:#46413a;
+    --ink-faint:#8a8276;
+    --rule:#e4ddd0;
+    --rule-strong:#d2c8b6;
+    --accent:#7c2d2d;
+    --accent-soft:#a85c4a;
+    --highlight:#f6e7c1;
+    --highlight-edge:#e4c878;
+    --link-bg:#eef1ec;
+    --shadow: 0 1px 2px rgba(28,26,23,.04), 0 8px 30px rgba(28,26,23,.06);
+    --shadow-lg: 0 4px 12px rgba(28,26,23,.08), 0 24px 60px rgba(28,26,23,.12);
+    --maxw: 1320px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Newsreader', Georgia, serif;
+    font-size:18px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(124,45,45,.018), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(168,92,74,.02), transparent 40%);
+  }
+
+  /* ---------- Masthead ---------- */
+  header.masthead{
+    border-bottom:1.5px solid var(--ink);
+    background:linear-gradient(180deg, var(--paper) 0%, var(--paper) 70%, rgba(243,239,230,.5) 100%);
+    position:relative;
+  }
+  .masthead-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:30px 40px 22px;
+  }
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:14px;
+    margin-bottom:18px;
+  }
+  .kicker .dotline{flex:1;height:1px;background:var(--rule);min-width:20px;}
+  h1.title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(40px, 7vw, 86px);
+    line-height:.94;
+    letter-spacing:-.01em;
+    margin:.1em 0 .12em;
+    text-align:center;
+  }
+  h1.title .we{font-style:italic; font-weight:500;}
+  .subtitle{
+    text-align:center;
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:clamp(15px,2.2vw,21px);
+    max-width:640px;
+    margin:0 auto 6px;
+  }
+  .masthead-note{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-top:14px;
+  }
+  .masthead-note span{color:var(--accent);}
+
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 40px;
+    display:grid;
+    grid-template-columns: 232px minmax(0,1fr) 392px;
+    gap:0;
+    align-items:start;
+  }
+
+  /* ---------- Left rail: TOC ---------- */
+  nav.toc{
+    position:sticky;
+    top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+    padding:34px 26px 60px 0;
+    border-right:1px solid var(--rule);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  nav.toc::-webkit-scrollbar{width:6px;}
+  nav.toc::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:3px;}
+  .toc-head{
+    font-size:10px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 14px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--rule);
+  }
+  .toc-group{margin-bottom:22px;}
+  .toc-group-label{
+    font-size:9.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:7px;
+    font-weight:500;
+  }
+  nav.toc a{
+    display:block;
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:12px;
+    line-height:1.5;
+    padding:3px 0 3px 12px;
+    border-left:2px solid transparent;
+    transition:all .18s ease;
+    letter-spacing:.01em;
+  }
+  nav.toc a:hover{color:var(--ink);border-left-color:var(--rule-strong);padding-left:16px;}
+  nav.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:500;}
+  .toc-count{color:var(--ink-faint);font-size:10px;}
+
+  /* ---------- Center: the document ---------- */
+  main.document{
+    padding:40px 52px 120px;
+    min-width:0;
+    border-right:1px solid var(--rule);
+  }
+  .doc-intro{
+    font-style:italic;
+    color:var(--ink-soft);
+    border-left:3px solid var(--rule-strong);
+    padding:6px 0 6px 22px;
+    margin:0 0 48px;
+    font-size:16.5px;
+  }
+
+  .article{margin-bottom:56px;scroll-margin-top:24px;}
+  .article-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  .article-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:30px;
+    line-height:1.1;
+    margin:0 0 6px;
+    letter-spacing:-.005em;
+  }
+  .article-summary{
+    font-style:italic;
+    color:var(--ink-faint);
+    font-size:15px;
+    margin:0 0 20px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .amendment-num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:64px;
+    font-weight:600;
+    line-height:.8;
+    color:var(--accent);
+    float:left;
+    margin:6px 20px 0 0;
+    letter-spacing:-.02em;
+  }
+  .amendment-ratified{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  /* Clause / clickable sections */
+  .clause{
+    display:block;
+    position:relative;
+    margin:0 0 4px;
+    padding:10px 14px 10px 16px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .2s ease, box-shadow .2s ease;
+    border:1px solid transparent;
+  }
+  .clause .clause-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    display:block;
+    margin-bottom:3px;
+  }
+  .clause .clause-text{display:block;}
+  .clause[data-cases]:hover{
+    background:var(--paper-2);
+    border-color:var(--rule);
+  }
+  .clause[data-cases]::after{
+    content: attr(data-count) " cases";
+    position:absolute;
+    top:10px;
+    right:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+    background:var(--link-bg);
+    padding:2px 7px;
+    border-radius:20px;
+    opacity:0;
+    transform:translateY(-2px);
+    transition:opacity .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .clause[data-cases]:hover::after{opacity:1;transform:translateY(0);}
+  .clause.selected{
+    background:var(--highlight);
+    border-color:var(--highlight-edge);
+    box-shadow: inset 0 0 0 1px rgba(228,200,120,.5);
+  }
+  .clause.selected::after{opacity:1;transform:translateY(0);background:var(--highlight-edge);color:#5a4410;}
+  .clause:not([data-cases]){cursor:default;}
+
+  .plain{padding:2px 0;}
+
+  /* ---------- Right rail: case panel ---------- */
+  aside.cases{
+    position:sticky;
+    top:0;
+    align-self:start;
+    height:100vh;
+    overflow-y:auto;
+    padding:34px 0 60px 34px;
+  }
+  aside.cases::-webkit-scrollbar{width:6px;}
+  aside.cases::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:3px;}
+
+  .panel-sticky-head{
+    position:sticky;
+    top:0;
+    background:var(--paper);
+    padding-bottom:14px;
+    margin-bottom:4px;
+    z-index:2;
+    border-bottom:1px solid var(--rule);
+  }
+  .panel-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:8px;
+  }
+  .panel-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:23px;
+    line-height:1.12;
+    margin:0;
+    color:var(--ink);
+  }
+  .panel-sub{
+    font-style:italic;
+    color:var(--ink-faint);
+    font-size:13.5px;
+    margin-top:4px;
+  }
+
+  /* Empty / resting state */
+  .panel-empty{
+    margin-top:8vh;
+    text-align:center;
+    color:var(--ink-faint);
+    padding:0 18px;
+  }
+  .panel-empty .glyph{
+    font-family:'Cormorant Garamond', serif;
+    font-size:72px;
+    line-height:1;
+    color:var(--rule-strong);
+    margin-bottom:18px;
+  }
+  .panel-empty p{font-style:italic;font-size:15.5px;line-height:1.6;}
+  .panel-empty .hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-style:normal;
+    font-size:11px;
+    letter-spacing:.04em;
+    color:var(--ink-faint);
+    margin-top:26px;
+    border-top:1px solid var(--rule);
+    padding-top:18px;
+    text-align:left;
+    line-height:1.9;
+  }
+  .panel-empty .hint b{color:var(--accent);font-weight:500;}
+
+  /* Case cards */
+  .case-list{margin-top:18px;display:flex;flex-direction:column;gap:0;}
+  .case-card{
+    padding:20px 0 22px;
+    border-bottom:1px solid var(--rule);
+    animation:rise .42s cubic-bezier(.2,.7,.3,1) backwards;
+  }
+  .case-card:last-child{border-bottom:none;}
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .case-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px;}
+  .case-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:21px;
+    line-height:1.12;
+    color:var(--ink);
+    font-style:italic;
+  }
+  .case-year{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--accent);
+    flex-shrink:0;
+    font-weight:500;
+  }
+  .case-cite{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+    color:var(--ink-faint);
+    margin-bottom:10px;
+  }
+  .case-holding{
+    font-size:13px;
+    line-height:1.4;
+    color:var(--accent);
+    background:var(--link-bg);
+    border-left:2px solid var(--accent-soft);
+    padding:7px 12px;
+    margin-bottom:11px;
+    border-radius:0 3px 3px 0;
+    font-style:italic;
+  }
+  .case-body{font-size:15px;line-height:1.62;color:var(--ink-soft);margin:0;}
+  .case-tag{
+    display:inline-block;
+    margin-top:11px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    border:1px solid var(--rule-strong);
+    border-radius:20px;
+    padding:2px 9px;
+  }
+
+  .panel-footnote{
+    margin-top:24px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    line-height:1.7;
+    letter-spacing:.02em;
+    color:var(--ink-faint);
+    border-top:1px dashed var(--rule-strong);
+    padding-top:14px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1.5px solid var(--ink);
+    margin-top:0;
+    background:var(--paper-2);
+  }
+  .footer-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:34px 40px 44px;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    line-height:1.8;
+    letter-spacing:.03em;
+    color:var(--ink-faint);
+  }
+  .footer-inner b{color:var(--ink-soft);font-weight:500;}
+  .footer-inner a{color:var(--accent);text-decoration:none;}
+
+  /* Mobile case drawer toggle (hidden on desktop) */
+  .mobile-bar{display:none;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1180px){
+    .layout{grid-template-columns: 200px minmax(0,1fr) 330px;padding:0 24px;}
+    main.document{padding:36px 32px 100px;}
+    aside.cases{padding-left:26px;}
+  }
+  @media (max-width: 940px){
+    body{font-size:17px;}
+    .layout{display:block;padding:0;}
+    nav.toc{
+      position:static;max-height:none;height:auto;overflow:visible;
+      border-right:none;border-bottom:1px solid var(--rule);
+      padding:24px 24px 28px;
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 24px;
+      align-items:start;
+    }
+    .toc-head{grid-column:1/-1;}
+    main.document{border-right:none;padding:32px 24px 60px;}
+    aside.cases{
+      position:fixed;
+      top:0;right:0;bottom:0;
+      width:min(440px, 92vw);
+      height:100vh;
+      background:var(--paper);
+      box-shadow:var(--shadow-lg);
+      border-left:1.5px solid var(--ink);
+      padding:26px 24px 60px;
+      transform:translateX(105%);
+      transition:transform .34s cubic-bezier(.3,.7,.3,1);
+      z-index:50;
+    }
+    body.drawer-open aside.cases{transform:translateX(0);}
+    .drawer-close{
+      display:block;position:absolute;top:18px;right:20px;
+      background:none;border:none;font-size:26px;color:var(--ink-faint);cursor:pointer;
+      font-family:'Cormorant Garamond',serif;line-height:1;
+    }
+    .mobile-bar{
+      display:flex;
+      position:fixed;bottom:0;left:0;right:0;
+      background:var(--ink);color:var(--paper);
+      align-items:center;justify-content:center;gap:10px;
+      padding:13px 20px;
+      font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      z-index:40;cursor:pointer;
+      transform:translateY(120%);transition:transform .3s ease;
+    }
+    .mobile-bar.show{transform:translateY(0);}
+    .mobile-bar .badge{background:var(--accent);color:#fff;border-radius:20px;padding:1px 9px;font-size:11px;}
+    .clause[data-cases]::after{opacity:1;transform:none;position:static;display:inline-block;margin-top:4px;}
+    .panel-empty{margin-top:4vh;}
+  }
+  .drawer-close{display:none;}
+
+  @media (max-width:520px){
+    .masthead-inner{padding:22px 20px 18px;}
+    main.document{padding:26px 18px 60px;}
+    nav.toc{grid-template-columns:repeat(2,1fr);}
+    .amendment-num{font-size:50px;margin-right:14px;}
+  }
+
+  /* selection color */
+  ::selection{background:var(--highlight);color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="kicker">
+      <span>The United States of America</span>
+      <span class="dotline"></span>
+      <span>Annotated Edition</span>
+    </div>
+    <h1 class="title"><span class="we">We</span> the People</h1>
+    <p class="subtitle">The Constitution, presented word for word — paired with the federal cases that shape how each provision is read today.</p>
+    <div class="masthead-note">Click any <span>highlighted clause</span> to surface the controlling case law &nbsp;·&nbsp; Decided cases only &nbsp;·&nbsp; No pending matters</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT: Table of contents -->
+  <nav class="toc" id="toc">
+    <div class="toc-head">Contents</div>
+    <div class="toc-group">
+      <div class="toc-group-label">The Articles</div>
+      <div id="toc-articles"></div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">Bill of Rights</div>
+      <div id="toc-bor"></div>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">Later Amendments</div>
+      <div id="toc-later"></div>
+    </div>
+  </nav>
+
+  <!-- CENTER: the document, injected by JS -->
+  <main class="document" id="document">
+    <p class="doc-intro">What follows is the verbatim text of the Constitution and its amendments. Provisions shown with a case count have been the subject of significant, settled federal litigation; selecting them reveals decisions of the Supreme Court of the United States and how each informs the provision's current meaning.</p>
+    <!-- content injected here -->
+  </main>
+
+  <!-- RIGHT: case panel -->
+  <aside class="cases" id="casePanel">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+    <div class="panel-sticky-head" id="panelHead" style="display:none;">
+      <div class="panel-eyebrow" id="panelEyebrow">Case Law</div>
+      <h2 class="panel-title" id="panelTitle"></h2>
+      <div class="panel-sub" id="panelSub"></div>
+    </div>
+    <div id="panelContent">
+      <div class="panel-empty" id="panelEmpty">
+        <div class="glyph">§</div>
+        <p>Select a highlighted provision to read the cases that define it.</p>
+        <div class="hint">
+          <b>How to use this:</b><br>
+          Hover the text — clauses with case law glow and show a count.<br>
+          Click to pin the cases here.<br>
+          Click again to clear.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<div class="mobile-bar" id="mobileBar">
+  <span id="mobileBarText">View cases</span>
+  <span class="badge" id="mobileBarBadge">0</span>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <b>The Constitution, Annotated</b><br>
+      Constitutional text is in the public domain.<br>
+      Transcription follows the National Archives engrossed text.
+    </div>
+    <div>
+      <b>About the case notes</b><br>
+      Summaries describe decided U.S. Supreme Court holdings.<br>
+      They are educational, not legal advice. Pending and<br>
+      recently-granted cases are intentionally excluded.
+    </div>
+    <div>
+      <b>Reading the citations</b><br>
+      Format: volume · U.S. · page (year).<br>
+      e.g. <i>384 U.S. 436 (1966)</i> = U.S. Reports, vol. 384, p. 436.<br>
+      Full opinions: supremecourt.gov &amp; the U.S. Reports.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   DATA MODEL
+   Each section: { id, label, text, plain?, cases:[ ... ] }
+   plain:true  -> rendered as non-interactive text (no case law attached)
+   cases       -> array of decided, federally-applicable SCOTUS decisions
+   ========================================================================= */
+
+const CONSTITUTION = [
+  /* ====================== PREAMBLE ====================== */
+  {
+    type:"article", id:"preamble",
+    eyebrow:"Preamble",
+    title:"We the People",
+    summary:"The statement of purpose that opens the Constitution.",
+    sections:[
+      { id:"pre-1", plain:true, text:"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America." }
+    ]
+  },
+
+  /* ====================== ARTICLE I ====================== */
+  {
+    type:"article", id:"art1",
+    eyebrow:"Article I",
+    title:"The Legislative Branch",
+    summary:"Establishes Congress and enumerates its powers. (Key litigated clauses shown; full text abridged for length where noted.)",
+    sections:[
+      { id:"a1s1", label:"Section 1 — Legislative Vesting", plain:true,
+        text:"All legislative Powers herein granted shall be vested in a Congress of the United States, which shall consist of a Senate and House of Representatives." },
+
+      { id:"a1s8-commerce", label:"Section 8, Clause 3 — The Commerce Clause",
+        text:"[The Congress shall have Power] To regulate Commerce with foreign Nations, and among the several States, and with the Indian Tribes;",
+        cases:[
+          { name:"Gibbons v. Ogden", year:1824, cite:"22 U.S. (9 Wheat.) 1",
+            holding:"Federal power over interstate commerce is plenary and supreme over conflicting state law.",
+            body:"Chief Justice Marshall read 'commerce' broadly to include navigation and commercial intercourse crossing state lines, striking a New York steamboat monopoly. The decision established that when Congress legislates within its commerce power, valid federal law displaces conflicting state regulation — the foundational reading still anchoring the clause.",
+            tag:"Scope of federal power" },
+          { name:"Wickard v. Filburn", year:1942, cite:"317 U.S. 111",
+            holding:"Congress may reach purely local activity that, in the aggregate, substantially affects interstate commerce.",
+            body:"A farmer's wheat grown for his own use was still subject to federal quotas: even though his individual output was trivial and never sold, the cumulative effect of many such growers on the national wheat market brought the activity within reach. This 'aggregation' principle marks the high-water mark of commerce power and remains central to how the clause is applied.",
+            tag:"Aggregate effects" },
+          { name:"United States v. Lopez", year:1995, cite:"514 U.S. 549",
+            holding:"The commerce power has outer limits; it does not reach non-economic activity with only attenuated links to commerce.",
+            body:"The Court struck the Gun-Free School Zones Act, holding that carrying a gun near a school was not economic activity and its connection to interstate commerce was too remote. Lopez was the first decision in decades to find a statute exceeded the commerce power, reintroducing judicially enforceable limits that courts still apply.",
+            tag:"Limits on the power" },
+          { name:"NFIB v. Sebelius", year:2012, cite:"567 U.S. 519",
+            holding:"The commerce power regulates existing activity; it does not compel individuals to enter commerce — though the provision was sustained as a tax.",
+            body:"A controlling bloc concluded that Congress could not use the Commerce Clause to require individuals to buy health insurance, distinguishing the regulation of activity from the compulsion of it. The mandate survived only under the separate taxing power. The case refined the modern boundary between regulating commerce and mandating participation in it.",
+            tag:"Activity vs. inactivity" }
+        ]
+      },
+
+      { id:"a1s8-nandp", label:"Section 8, Clause 18 — Necessary and Proper Clause",
+        text:"[The Congress shall have Power] To make all Laws which shall be necessary and proper for carrying into Execution the foregoing Powers, and all other Powers vested by this Constitution in the Government of the United States, or in any Department or Officer thereof.",
+        cases:[
+          { name:"McCulloch v. Maryland", year:1819, cite:"17 U.S. (4 Wheat.) 316",
+            holding:"Congress may choose any appropriate, non-prohibited means to carry out its enumerated powers; states may not tax the federal government.",
+            body:"Upholding the national bank, Marshall wrote that 'necessary' means convenient or useful, not indispensable — so Congress has wide latitude in selecting means to legitimate ends. The companion holding that 'the power to tax involves the power to destroy' barred Maryland from taxing the bank. It remains the defining interpretation of implied federal power.",
+            tag:"Implied powers" }
+        ]
+      },
+
+      { id:"a1s9-habeas", label:"Section 9, Clause 2 — The Suspension Clause",
+        text:"The Privilege of the Writ of Habeas Corpus shall not be suspended, unless when in Cases of Rebellion or Invasion the public Safety may require it.",
+        cases:[
+          { name:"Boumediene v. Bush", year:2008, cite:"553 U.S. 723",
+            holding:"The constitutional privilege of habeas corpus extends to noncitizen detainees at Guantanamo Bay; Congress cannot strip it without an adequate substitute.",
+            body:"The Court held that detainees held at the U.S. naval base had a constitutional right to challenge their detention in federal court, and that the limited review Congress had provided was not an adequate substitute for habeas. The decision defines the reach of the Suspension Clause to territory under sustained U.S. control.",
+            tag:"Reach of the writ" }
+        ]
+      }
+    ]
+  },
+
+  /* ====================== ARTICLE II ====================== */
+  {
+    type:"article", id:"art2",
+    eyebrow:"Article II",
+    title:"The Executive Branch",
+    summary:"Vests executive power in the President and defines the office.",
+    sections:[
+      { id:"a2s1", label:"Section 1 — Executive Vesting", plain:true,
+        text:"The executive Power shall be vested in a President of the United States of America. He shall hold his Office during the Term of four Years, and, together with the Vice President, chosen for the same Term, be elected, as follows: [...]" },
+
+      { id:"a2s3-takecare", label:"Section 3 — The Take Care Clause",
+        text:"[The President] shall take Care that the Laws be faithfully executed, and shall Commission all the Officers of the United States.",
+        cases:[
+          { name:"Youngstown Sheet & Tube Co. v. Sawyer", year:1952, cite:"343 U.S. 579",
+            holding:"The President's power is at its lowest ebb when acting against the implied will of Congress; there is no inherent power to seize private property absent authorization.",
+            body:"President Truman's seizure of steel mills during the Korean War was held unconstitutional. Justice Jackson's concurrence — sorting presidential power into three tiers depending on congressional support — has become the dominant framework courts use to evaluate the scope of executive authority.",
+            tag:"Limits of executive power" }
+        ]
+      }
+    ]
+  },
+
+  /* ====================== ARTICLE III ====================== */
+  {
+    type:"article", id:"art3",
+    eyebrow:"Article III",
+    title:"The Judicial Branch",
+    summary:"Establishes the Supreme Court and the federal judicial power.",
+    sections:[
+      { id:"a3s1", label:"Section 1 — Judicial Vesting", plain:true,
+        text:"The judicial Power of the United States, shall be vested in one supreme Court, and in such inferior Courts as the Congress may from time to time ordain and establish. The Judges, both of the supreme and inferior Courts, shall hold their Offices during good Behaviour [...]" },
+
+      { id:"a3s2-judicial", label:"Section 2 — Judicial Power & 'Cases and Controversies'",
+        text:"The judicial Power shall extend to all Cases, in Law and Equity, arising under this Constitution, the Laws of the United States, and Treaties made, or which shall be made, under their Authority [...]",
+        cases:[
+          { name:"Marbury v. Madison", year:1803, cite:"5 U.S. (1 Cranch) 137",
+            holding:"The federal courts have the power of judicial review — to declare acts of Congress unconstitutional.",
+            body:"Marshall established that 'it is emphatically the province and duty of the judicial department to say what the law is.' Though the Court declined jurisdiction in the case itself, it asserted the authority to void laws that conflict with the Constitution — the cornerstone of the entire system of constitutional adjudication that follows.",
+            tag:"Judicial review" }
+        ]
+      }
+    ]
+  },
+
+  /* ====================== ARTICLE VI ====================== */
+  {
+    type:"article", id:"art6",
+    eyebrow:"Article VI",
+    title:"Supremacy & Oaths",
+    summary:"Declares federal law supreme and requires officials to support the Constitution.",
+    sections:[
+      { id:"a6-supremacy", label:"Clause 2 — The Supremacy Clause",
+        text:"This Constitution, and the Laws of the United States which shall be made in Pursuance thereof; and all Treaties made, or which shall be made, under the Authority of the United States, shall be the supreme Law of the Land; and the Judges in every State shall be bound thereby, any Thing in the Constitution or Laws of any State to the Contrary notwithstanding.",
+        cases:[
+          { name:"Gibbons v. Ogden", year:1824, cite:"22 U.S. (9 Wheat.) 1",
+            holding:"Valid federal law overrides conflicting state law.",
+            body:"In striking a state-granted steamboat monopoly that clashed with a federal licensing statute, the Court gave the Supremacy Clause operational force: where a state law conflicts with a constitutional exercise of federal power, the state law must yield. The principle governs federal preemption analysis to this day.",
+            tag:"Preemption" }
+        ]
+      }
+    ]
+  },
+
+  /* ====================== BILL OF RIGHTS ====================== */
+  {
+    type:"amendment", id:"am1", num:"I", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Freedoms of Religion, Speech, Press, Assembly & Petition",
+    summary:"The five fundamental freedoms restraining government interference with belief and expression.",
+    sections:[
+      { id:"am1-religion", label:"The Religion Clauses",
+        text:"Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof;",
+        cases:[
+          { name:"Engel v. Vitale", year:1962, cite:"370 U.S. 421",
+            holding:"Government-composed prayer in public schools violates the Establishment Clause.",
+            body:"New York's official school prayer — even though non-denominational and voluntary — was held unconstitutional because the government has no business composing official prayers. The decision established that the Establishment Clause forbids state sponsorship of religious exercise, a principle that continues to govern church-state disputes in public institutions.",
+            tag:"Establishment" },
+          { name:"Employment Division v. Smith", year:1990, cite:"494 U.S. 872",
+            holding:"Neutral, generally applicable laws do not violate the Free Exercise Clause merely because they burden religious practice.",
+            body:"The Court held that a law applying to everyone — there, a drug prohibition — needs no religious exemption simply because it incidentally burdens a religious practice. This remains the governing free-exercise standard for neutral laws, shifting the question to whether a law is truly neutral and generally applicable.",
+            tag:"Free exercise" }
+        ]
+      },
+      { id:"am1-speech", label:"Freedom of Speech",
+        text:"or abridging the freedom of speech,",
+        cases:[
+          { name:"Brandenburg v. Ohio", year:1969, cite:"395 U.S. 444",
+            holding:"Government may punish inflammatory speech only where it is directed to inciting imminent lawless action and is likely to produce it.",
+            body:"Overturning a Klan leader's conviction, the Court replaced older, looser tests with a demanding standard: advocacy of force or lawbreaking is protected unless it is both aimed at producing imminent lawless action and likely to do so. This 'imminent lawless action' test is the controlling rule for incitement today.",
+            tag:"Incitement" },
+          { name:"Tinker v. Des Moines", year:1969, cite:"393 U.S. 503",
+            holding:"Students do not shed First Amendment rights at the schoolhouse gate; symbolic speech may be restricted only on a showing of substantial disruption.",
+            body:"Students wearing black armbands to protest the Vietnam War were protected; schools may curb student expression only where it would materially and substantially disrupt school operations. The 'Tinker test' remains the baseline for student-speech disputes in public schools.",
+            tag:"Symbolic & student speech" },
+          { name:"Texas v. Johnson", year:1989, cite:"491 U.S. 397",
+            holding:"Flag burning as political protest is expressive conduct protected by the First Amendment.",
+            body:"The Court held that the government cannot prohibit expression simply because society finds it offensive, striking a flag-desecration conviction. The ruling confirms that the First Amendment protects symbolic political expression and forbids viewpoint-based suppression — a principle reaffirmed when Congress's responsive statute was also struck.",
+            tag:"Expressive conduct" }
+        ]
+      },
+      { id:"am1-press", label:"Freedom of the Press",
+        text:"or of the press;",
+        cases:[
+          { name:"Near v. Minnesota", year:1931, cite:"283 U.S. 697",
+            holding:"Prior restraints on publication are presumptively unconstitutional.",
+            body:"The Court struck a law that let officials enjoin 'scandalous' newspapers, holding that the press generally must be free from censorship before publication. Near established the strong presumption against prior restraint and, via the Fourteenth Amendment, applied press freedom against the states.",
+            tag:"Prior restraint" },
+          { name:"New York Times Co. v. United States", year:1971, cite:"403 U.S. 713",
+            holding:"The government carries a heavy burden to justify any prior restraint; it was not met for the Pentagon Papers.",
+            body:"The 'Pentagon Papers' case allowed newspapers to publish a classified history of the Vietnam War over the government's national-security objection. The decision reinforced that prior restraints bear a heavy presumption against constitutional validity, even where the government invokes secrecy.",
+            tag:"Prior restraint" },
+          { name:"New York Times Co. v. Sullivan", year:1964, cite:"376 U.S. 254",
+            holding:"A public official must prove 'actual malice' to recover for defamation about official conduct.",
+            body:"To protect robust debate on public affairs, the Court required public officials to show a statement was made with knowledge of falsity or reckless disregard for the truth. The 'actual malice' standard remains the governing rule shielding press coverage of public figures and officials.",
+            tag:"Defamation" }
+        ]
+      },
+      { id:"am1-assembly", label:"Assembly & Petition",
+        text:"or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.",
+        cases:[
+          { name:"NAACP v. Alabama", year:1958, cite:"357 U.S. 449",
+            holding:"Compelled disclosure of membership lists can violate the freedom of association protected by the First Amendment.",
+            body:"Alabama's demand for the NAACP's membership rolls was held to threaten members' freedom to associate for advocacy. The Court recognized expressive association as implicit in the rights of assembly and speech — protection that continues to shield group membership from compelled exposure.",
+            tag:"Freedom of association" },
+          { name:"De Jonge v. Oregon", year:1937, cite:"299 U.S. 353",
+            holding:"The right of peaceable assembly is fundamental and applies against the states.",
+            body:"The Court reversed a conviction for merely attending a peaceful political meeting, holding that peaceable assembly for lawful discussion cannot be made a crime. The case incorporated the assembly right against the states and remains a foundation of protest and association doctrine.",
+            tag:"Peaceable assembly" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am2", num:"II", ratified:"Ratified 1791 · Bill of Rights",
+    title:"The Right to Keep and Bear Arms",
+    summary:"Protects an individual right to possess firearms, subject to historically grounded regulation.",
+    sections:[
+      { id:"am2-text", label:"The Operative & Prefatory Clauses",
+        text:"A well regulated Militia, being necessary to the security of a free State, the right of the people to keep and bear Arms, shall not be infringed.",
+        cases:[
+          { name:"District of Columbia v. Heller", year:2008, cite:"554 U.S. 570",
+            holding:"The Second Amendment protects an individual right to keep and bear arms for lawful purposes such as self-defense in the home.",
+            body:"The Court held for the first time that the Amendment secures an individual right untethered from militia service, striking D.C.'s handgun ban. It also noted the right is not unlimited — leaving room for longstanding prohibitions. Heller is the doctrinal starting point for all modern Second Amendment analysis.",
+            tag:"Individual right" },
+          { name:"McDonald v. City of Chicago", year:2010, cite:"561 U.S. 742",
+            holding:"The individual right recognized in Heller applies against the states through the Fourteenth Amendment.",
+            body:"The Court held that the right to keep and bear arms is fundamental to the American scheme of ordered liberty and therefore binds state and local governments, not just the federal government. McDonald extended Heller nationwide.",
+            tag:"Incorporation" },
+          { name:"N.Y. State Rifle & Pistol Ass'n v. Bruen", year:2022, cite:"597 U.S. 1",
+            holding:"Firearm regulations must be consistent with the Nation's historical tradition of firearm regulation; means-end balancing is rejected.",
+            body:"The Court set the current test: when the plain text covers conduct, the Constitution presumptively protects it, and the government must show its regulation is consistent with historical tradition. The decision struck a 'proper-cause' permit requirement and reframed how every Second Amendment challenge is now analyzed.",
+            tag:"Text, history & tradition" },
+          { name:"United States v. Rahimi", year:2024, cite:"602 U.S. 680",
+            holding:"An individual found by a court to pose a credible threat to another's safety may be temporarily disarmed consistent with the Second Amendment.",
+            body:"Applying Bruen for the first time, the Court (8–1) upheld a federal ban on gun possession by those under qualifying domestic-violence restraining orders. It clarified that a modern law need not have a precise historical twin — only a 'relevantly similar' historical principle — softening how strictly the history test is applied.",
+            tag:"Applying the standard" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am3", num:"III", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Quartering of Soldiers",
+    summary:"Bars the forced housing of troops in private homes. Rarely litigated.",
+    sections:[
+      { id:"am3-text", plain:true,
+        text:"No Soldier shall, in time of peace be quartered in any house, without the consent of the Owner, nor in time of war, but in a manner to be prescribed by law." }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am4", num:"IV", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Searches and Seizures",
+    summary:"Protects against unreasonable searches and seizures and sets the standard for warrants.",
+    sections:[
+      { id:"am4-text", label:"Unreasonable Searches · Warrants · Probable Cause",
+        text:"The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated, and no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.",
+        cases:[
+          { name:"Mapp v. Ohio", year:1961, cite:"367 U.S. 643",
+            holding:"Evidence obtained through an unconstitutional search is inadmissible in state court — the exclusionary rule applies to the states.",
+            body:"Extending the federal exclusionary rule to the states, the Court held that evidence seized in violation of the Fourth Amendment cannot be used in a state criminal prosecution. Mapp made the warrant requirement meaningful by attaching a concrete remedy, and the exclusionary rule remains central to Fourth Amendment enforcement.",
+            tag:"Exclusionary rule" },
+          { name:"Katz v. United States", year:1967, cite:"389 U.S. 347",
+            holding:"The Fourth Amendment protects people, not places; it reaches any area where a person has a reasonable expectation of privacy.",
+            body:"Wiretapping a public phone booth was a search because Katz justifiably expected his call to be private. The resulting 'reasonable expectation of privacy' test — from Justice Harlan's concurrence — replaced a property-based approach and governs what counts as a search today.",
+            tag:"Reasonable expectation of privacy" },
+          { name:"Terry v. Ohio", year:1968, cite:"392 U.S. 1",
+            holding:"An officer may briefly stop and frisk a person on reasonable suspicion, short of probable cause.",
+            body:"The Court permitted a limited protective pat-down where an officer reasonably suspects criminal activity and that the person is armed. The 'Terry stop' carved a narrow exception to the warrant-and-probable-cause baseline and defines the law of investigative stops.",
+            tag:"Stop and frisk" },
+          { name:"Carpenter v. United States", year:2018, cite:"585 U.S. 296",
+            holding:"Accessing historical cell-site location records is a search generally requiring a warrant.",
+            body:"The government's acquisition of long-term cell-phone location data was a Fourth Amendment search, despite the records being held by a third party. The decision adapted privacy doctrine to digital-era tracking and limited the older 'third-party' rule for sensitive location information.",
+            tag:"Digital privacy" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am5", num:"V", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Rights of the Accused; Due Process; Takings",
+    summary:"Grand juries, double jeopardy, self-incrimination, due process, and just compensation.",
+    sections:[
+      { id:"am5-selfincrim", label:"Self-Incrimination & Double Jeopardy",
+        text:"No person shall be held to answer for a capital, or otherwise infamous crime, unless on a presentment or indictment of a Grand Jury [...]; nor shall any person be subject for the same offence to be twice put in jeopardy of life or limb; nor shall be compelled in any criminal case to be a witness against himself,",
+        cases:[
+          { name:"Miranda v. Arizona", year:1966, cite:"384 U.S. 436",
+            holding:"Before custodial interrogation, police must warn suspects of the rights to silence and to counsel; statements taken without warnings are generally inadmissible.",
+            body:"To protect the privilege against self-incrimination in the coercive setting of police custody, the Court required the now-familiar warnings. Statements obtained without them, or without a valid waiver, are generally barred from the prosecution's case. The 'Miranda warning' is a fixture of American criminal procedure.",
+            tag:"Self-incrimination" }
+        ]
+      },
+      { id:"am5-dueprocess", label:"The Due Process Clause",
+        text:"nor be deprived of life, liberty, or property, without due process of law;",
+        cases:[
+          { name:"Bolling v. Sharpe", year:1954, cite:"347 U.S. 497",
+            holding:"The Fifth Amendment's Due Process Clause forbids the federal government from operating racially segregated schools.",
+            body:"Decided the same day as Brown v. Board, the case held that segregation in the District of Columbia's schools violated due process, because the Constitution does not permit the federal government to deny equal protection of the laws. It established 'reverse incorporation' of equal-protection principles against the federal government.",
+            tag:"Equal protection (federal)" }
+        ]
+      },
+      { id:"am5-takings", label:"The Takings Clause",
+        text:"nor shall private property be taken for public use, without just compensation.",
+        cases:[
+          { name:"Kelo v. City of New London", year:2005, cite:"545 U.S. 469",
+            holding:"Taking property for transfer to private developers as part of an economic-development plan can qualify as a 'public use.'",
+            body:"The Court held that a city's comprehensive redevelopment plan satisfied the public-use requirement even though the land would pass to private parties, deferring to the legislature's judgment about public benefit. The controversial ruling defines the modern, broad reading of 'public use.'",
+            tag:"Public use" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am6", num:"VI", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Rights in Criminal Prosecutions",
+    summary:"Speedy and public trial, impartial jury, notice, confrontation, and the assistance of counsel.",
+    sections:[
+      { id:"am6-counsel", label:"The Right to Counsel",
+        text:"In all criminal prosecutions, the accused shall enjoy the right [...] to have the Assistance of Counsel for his defence.",
+        cases:[
+          { name:"Gideon v. Wainwright", year:1963, cite:"372 U.S. 335",
+            holding:"States must provide counsel to defendants who cannot afford a lawyer in felony cases.",
+            body:"The Court unanimously held the right to counsel fundamental and applied it to the states, so that anyone facing serious charges who cannot afford an attorney must have one appointed. Gideon transformed indigent defense and underpins the modern public-defender system.",
+            tag:"Appointed counsel" }
+        ]
+      },
+      { id:"am6-confront", label:"Speedy & Public Trial · Jury · Confrontation",
+        text:"the accused shall enjoy the right to a speedy and public trial, by an impartial jury [...]; to be confronted with the witnesses against him; to have compulsory process for obtaining witnesses in his favor;",
+        cases:[
+          { name:"Crawford v. Washington", year:2004, cite:"541 U.S. 36",
+            holding:"Testimonial out-of-court statements are barred unless the witness is unavailable and the defendant had a prior chance to cross-examine.",
+            body:"The Court held that the Confrontation Clause bars admission of testimonial hearsay against a defendant unless the witness testifies or was previously subject to cross-examination. The decision reoriented confrontation doctrine around the right of cross-examination rather than a judge's view of reliability.",
+            tag:"Confrontation" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am7", num:"VII", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Civil Jury Trial",
+    summary:"Preserves the right to a jury in certain civil cases at common law.",
+    sections:[
+      { id:"am7-text", plain:true,
+        text:"In Suits at common law, where the value in controversy shall exceed twenty dollars, the right of trial by jury shall be preserved, and no fact tried by a jury, shall be otherwise re-examined in any Court of the United States, than according to the rules of the common law." }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am8", num:"VIII", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Bail, Fines & Cruel and Unusual Punishment",
+    summary:"Limits excessive bail and fines and bars cruel and unusual punishments.",
+    sections:[
+      { id:"am8-text", label:"Cruel and Unusual Punishments",
+        text:"Excessive bail shall not be required, nor excessive fines imposed, nor cruel and unusual punishments inflicted.",
+        cases:[
+          { name:"Gregg v. Georgia", year:1976, cite:"428 U.S. 153",
+            holding:"Capital punishment is not per se cruel and unusual; carefully guided sentencing procedures can satisfy the Eighth Amendment.",
+            body:"The Court upheld revised death-penalty statutes that channeled sentencer discretion through bifurcated trials and guided standards, holding that the death penalty does not invariably violate the Constitution. Gregg set the framework for permissible capital sentencing that continues to structure the area.",
+            tag:"Capital punishment" },
+          { name:"Estelle v. Gamble", year:1976, cite:"429 U.S. 97",
+            holding:"Deliberate indifference to a prisoner's serious medical needs violates the Eighth Amendment.",
+            body:"The Court recognized that the ban on cruel and unusual punishment reaches conditions of confinement, establishing that prison officials' deliberate indifference to serious medical needs is unconstitutional. The 'deliberate indifference' standard governs prison-conditions litigation.",
+            tag:"Conditions of confinement" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am9", num:"IX", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Rights Retained by the People",
+    summary:"Affirms that listing some rights does not deny others retained by the people.",
+    sections:[
+      { id:"am9-text", plain:true,
+        text:"The enumeration in the Constitution, of certain rights, shall not be construed to deny or disparage others retained by the people." }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am10", num:"X", ratified:"Ratified 1791 · Bill of Rights",
+    title:"Powers Reserved to the States",
+    summary:"Reserves to the states or the people powers not delegated to the federal government.",
+    sections:[
+      { id:"am10-text", label:"Reserved Powers",
+        text:"The powers not delegated to the United States by the Constitution, nor prohibited by it to the States, are reserved to the States respectively, or to the people.",
+        cases:[
+          { name:"Printz v. United States", year:1997, cite:"521 U.S. 898",
+            holding:"The federal government may not commandeer state officials to administer a federal regulatory program.",
+            body:"The Court struck a provision requiring local sheriffs to perform background checks under federal law, holding that Congress cannot compel states to enact or enforce a federal program. The anti-commandeering principle is a primary modern application of the Tenth Amendment's reservation of state sovereignty.",
+            tag:"Anti-commandeering" }
+        ]
+      }
+    ]
+  },
+
+  /* ====================== LATER AMENDMENTS ====================== */
+  {
+    type:"amendment", id:"am13", num:"XIII", ratified:"Ratified 1865 · Reconstruction",
+    title:"Abolition of Slavery",
+    summary:"Abolishes slavery and involuntary servitude except as criminal punishment.",
+    sections:[
+      { id:"am13-text", label:"Section 1 — Abolition", plain:true,
+        text:"Neither slavery nor involuntary servitude, except as a punishment for crime whereof the party shall have been duly convicted, shall exist within the United States, or any place subject to their jurisdiction." },
+      { id:"am13-s2", label:"Section 2 — Enforcement", plain:true,
+        text:"Congress shall have power to enforce this article by appropriate legislation." }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am14", num:"XIV", ratified:"Ratified 1868 · Reconstruction",
+    title:"Citizenship, Due Process & Equal Protection",
+    summary:"Defines citizenship and bars states from denying due process or equal protection — among the most consequential amendments.",
+    sections:[
+      { id:"am14-citizenship", label:"Section 1 — Citizenship Clause",
+        text:"All persons born or naturalized in the United States, and subject to the jurisdiction thereof, are citizens of the United States and of the State wherein they reside.",
+        cases:[
+          { name:"United States v. Wong Kim Ark", year:1898, cite:"169 U.S. 649",
+            holding:"A child born in the United States to resident noncitizen parents is a U.S. citizen at birth.",
+            body:"The Court held that birthright citizenship under the Fourteenth Amendment extends to nearly everyone born on U.S. soil, regardless of their parents' nationality, subject to narrow exceptions. It remains the defining interpretation of the Citizenship Clause.",
+            tag:"Birthright citizenship" }
+        ]
+      },
+      { id:"am14-dueprocess", label:"Section 1 — Due Process Clause",
+        text:"nor shall any State deprive any person of life, liberty, or property, without due process of law;",
+        cases:[
+          { name:"Gitlow v. New York", year:1925, cite:"268 U.S. 652",
+            holding:"The free-speech protections of the First Amendment apply to the states through the Fourteenth Amendment's Due Process Clause.",
+            body:"While upholding the conviction at issue, the Court announced that freedom of speech and press are among the liberties protected against state infringement. Gitlow launched the doctrine of incorporation, by which most of the Bill of Rights now binds the states.",
+            tag:"Incorporation" },
+          { name:"Dobbs v. Jackson Women's Health Org.", year:2022, cite:"597 U.S. 215",
+            holding:"The Constitution does not confer a right to abortion; the authority to regulate it returns to the states and their elected representatives.",
+            body:"The Court overruled Roe v. Wade and Planned Parenthood v. Casey, holding that abortion is not among the liberties protected by substantive due process because it is not deeply rooted in the Nation's history and tradition. The decision reframed how unenumerated due-process rights are identified.",
+            tag:"Substantive due process" }
+        ]
+      },
+      { id:"am14-equal", label:"Section 1 — Equal Protection Clause",
+        text:"nor deny to any person within its jurisdiction the equal protection of the laws.",
+        cases:[
+          { name:"Brown v. Board of Education", year:1954, cite:"347 U.S. 483",
+            holding:"State-mandated racial segregation in public schools is inherently unequal and violates the Equal Protection Clause.",
+            body:"Rejecting 'separate but equal,' the Court held unanimously that segregated public schools deny Black children equal protection because separate educational facilities are inherently unequal. Brown is the landmark repudiation of de jure segregation and a foundation of modern equal-protection law.",
+            tag:"Racial segregation" },
+          { name:"Loving v. Virginia", year:1967, cite:"388 U.S. 1",
+            holding:"Laws banning interracial marriage violate both equal protection and due process.",
+            body:"The Court struck Virginia's ban on interracial marriage, holding that racial classifications restricting the freedom to marry are unconstitutional. Loving established marriage as a fundamental right and that racial classifications receive the strictest scrutiny.",
+            tag:"Fundamental rights" },
+          { name:"Obergefell v. Hodges", year:2015, cite:"576 U.S. 644",
+            holding:"The right to marry is fundamental and extends to same-sex couples under the Due Process and Equal Protection Clauses.",
+            body:"The Court held that same-sex couples have a constitutional right to marry on the same terms as opposite-sex couples, drawing on both liberty and equality principles. The decision defines the current scope of the fundamental right to marry.",
+            tag:"Marriage equality" }
+        ]
+      }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am15", num:"XV", ratified:"Ratified 1870 · Reconstruction",
+    title:"Right to Vote — Race",
+    summary:"Bars denial of the vote on account of race, color, or prior servitude.",
+    sections:[
+      { id:"am15-text", label:"Section 1 — Suffrage", plain:true,
+        text:"The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of race, color, or previous condition of servitude." }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am19", num:"XIX", ratified:"Ratified 1920",
+    title:"Women's Suffrage",
+    summary:"Prohibits denial of the vote on account of sex.",
+    sections:[
+      { id:"am19-text", label:"Section 1 — Suffrage", plain:true,
+        text:"The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex." }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am22", num:"XXII", ratified:"Ratified 1951",
+    title:"Presidential Term Limits",
+    summary:"Limits a President to two elected terms.",
+    sections:[
+      { id:"am22-text", label:"Section 1 — Two-Term Limit", plain:true,
+        text:"No person shall be elected to the office of the President more than twice, and no person who has held the office of President, or acted as President, for more than two years of a term to which some other person was elected President shall be elected to the office of the President more than once. [...]" }
+    ]
+  },
+
+  {
+    type:"amendment", id:"am26", num:"XXVI", ratified:"Ratified 1971",
+    title:"Voting Age",
+    summary:"Sets the voting age at eighteen.",
+    sections:[
+      { id:"am26-text", label:"Section 1 — Age of Suffrage", plain:true,
+        text:"The right of citizens of the United States, who are eighteen years of age or older, to vote shall not be denied or abridged by the United States or by any State on account of age." }
+    ]
+  }
+];
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+const CASE_INDEX = {};   // populated during render: { sectionId: {label, parent, cases[]} }
+const docEl   = document.getElementById('document');
+const tocArt  = document.getElementById('toc-articles');
+const tocBor  = document.getElementById('toc-bor');
+const tocLater= document.getElementById('toc-later');
+
+const BOR_IDS = ['am1','am2','am3','am4','am5','am6','am7','am8','am9','am10'];
+
+function escapeAttr(s){return s.replace(/"/g,'&quot;');}
+
+CONSTITUTION.forEach(entry=>{
+  // ---- build the document block ----
+  const block = document.createElement('section');
+  block.className = 'article';
+  block.id = entry.id;
+
+  if(entry.type === 'amendment'){
+    block.innerHTML = `
+      <div class="amendment-num">${entry.num}</div>
+      <div class="article-eyebrow">${entry.ratified}</div>
+      <h2 class="article-title">${entry.title}</h2>
+      <p class="article-summary">${entry.summary}</p>
+    `;
+  } else {
+    block.innerHTML = `
+      <div class="article-eyebrow">${entry.eyebrow}</div>
+      <h2 class="article-title">${entry.title}</h2>
+      <p class="article-summary">${entry.summary}</p>
+    `;
+  }
+
+  entry.sections.forEach(sec=>{
+    if(sec.plain){
+      const p = document.createElement('p');
+      p.className = 'clause plain';
+      p.innerHTML = (sec.label ? `<span class="clause-label">${sec.label}</span>`:'') +
+                    `<span class="clause-text">${sec.text}</span>`;
+      block.appendChild(p);
+    } else {
+      const p = document.createElement('div');
+      p.className = 'clause';
+      p.dataset.cases = sec.id;
+      p.dataset.count = sec.cases.length;
+      p.setAttribute('data-count', sec.cases.length);
+      p.tabIndex = 0;
+      p.setAttribute('role','button');
+      p.setAttribute('aria-label', (sec.label||'Clause') + ' — show ' + sec.cases.length + ' related cases');
+      p.innerHTML = (sec.label ? `<span class="clause-label">${sec.label}</span>`:'') +
+                    `<span class="clause-text">${sec.text}</span>`;
+      // store cases on the element
+      CASE_INDEX[sec.id] = { label: sec.label || entry.title, parent: entry.title, cases: sec.cases };
+      block.appendChild(p);
+    }
+  });
+
+  docEl.appendChild(block);
+
+  // ---- build the TOC link ----
+  const a = document.createElement('a');
+  a.href = '#'+entry.id;
+  const caseTotal = entry.sections.reduce((n,s)=> n + (s.cases? s.cases.length:0), 0);
+  const labelText = entry.type==='amendment'
+      ? `Amend. ${entry.num} — ${entry.title}`
+      : (entry.id==='preamble' ? 'Preamble' : `${entry.eyebrow} — ${entry.title.replace('The ','')}`);
+  a.innerHTML = labelText + (caseTotal? ` <span class="toc-count">· ${caseTotal}</span>`:'');
+  a.dataset.target = entry.id;
+
+  if(entry.type==='amendment'){
+    if(BOR_IDS.includes(entry.id)) tocBor.appendChild(a);
+    else tocLater.appendChild(a);
+  } else {
+    tocArt.appendChild(a);
+  }
+});
+
+/* =========================================================================
+   INTERACTION: clause selection -> case panel
+   ========================================================================= */
+const panelHead    = document.getElementById('panelHead');
+const panelTitle   = document.getElementById('panelTitle');
+const panelSub     = document.getElementById('panelSub');
+const panelContent = document.getElementById('panelContent');
+const mobileBar    = document.getElementById('mobileBar');
+const mobileBarBadge = document.getElementById('mobileBarBadge');
+const mobileBarText  = document.getElementById('mobileBarText');
+
+let activeId = null;
+
+function renderCases(id){
+  const data = CASE_INDEX[id];
+  if(!data) return;
+
+  panelHead.style.display = 'block';
+  panelTitle.textContent = data.label;
+  panelSub.textContent = data.parent + ' · ' + data.cases.length + (data.cases.length===1?' decided case':' decided cases');
+
+  let html = '<div class="case-list">';
+  data.cases.forEach((c,i)=>{
+    html += `
+      <div class="case-card" style="animation-delay:${i*0.05}s">
+        <div class="case-head">
+          <span class="case-name">${c.name}</span>
+          <span class="case-year">${c.year}</span>
+        </div>
+        <div class="case-cite">${c.cite} (${c.year})</div>
+        <div class="case-holding">Held — ${c.holding}</div>
+        <p class="case-body">${c.body}</p>
+        <span class="case-tag">${c.tag}</span>
+      </div>`;
+  });
+  html += '</div>';
+  html += `<div class="panel-footnote">These summaries describe settled holdings of the Supreme Court of the United States and are provided for general education. They are not legal advice. Pending or recently-granted matters are excluded by design.</div>`;
+  panelContent.innerHTML = html;
+}
+
+function selectClause(el){
+  const id = el.dataset.cases;
+  // toggle off
+  if(activeId === id){
+    clearSelection();
+    return;
+  }
+  document.querySelectorAll('.clause.selected').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  activeId = id;
+  renderCases(id);
+
+  // mobile: open drawer + update bar
+  const count = CASE_INDEX[id].cases.length;
+  mobileBarBadge.textContent = count;
+  mobileBarText.textContent = 'View ' + count + ' cases';
+  mobileBar.classList.add('show');
+  if(window.matchMedia('(max-width: 940px)').matches){
+    document.body.classList.add('drawer-open');
+  }
+}
+
+function clearSelection(){
+  document.querySelectorAll('.clause.selected').forEach(c=>c.classList.remove('selected'));
+  activeId = null;
+  panelHead.style.display = 'none';
+  panelContent.innerHTML = `
+    <div class="panel-empty">
+      <div class="glyph">§</div>
+      <p>Select a highlighted provision to read the cases that define it.</p>
+      <div class="hint">
+        <b>How to use this:</b><br>
+        Hover the text — clauses with case law glow and show a count.<br>
+        Click to pin the cases here.<br>
+        Click again to clear.
+      </div>
+    </div>`;
+  mobileBar.classList.remove('show');
+  document.body.classList.remove('drawer-open');
+}
+
+// delegate clicks
+docEl.addEventListener('click', e=>{
+  const clause = e.target.closest('.clause[data-cases]');
+  if(clause) selectClause(clause);
+});
+// keyboard access
+docEl.addEventListener('keydown', e=>{
+  if((e.key==='Enter' || e.key===' ') && e.target.classList.contains('clause') && e.target.dataset.cases){
+    e.preventDefault();
+    selectClause(e.target);
+  }
+});
+
+// mobile drawer controls
+document.getElementById('drawerClose').addEventListener('click', ()=>{
+  document.body.classList.remove('drawer-open');
+});
+mobileBar.addEventListener('click', ()=>{
+  if(activeId) document.body.classList.add('drawer-open');
+});
+
+/* =========================================================================
+   TOC active-state on scroll (IntersectionObserver)
+   ========================================================================= */
+const tocLinks = Array.from(document.querySelectorAll('nav.toc a'));
+const linkFor = id => tocLinks.find(l=>l.dataset.target===id);
+
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      tocLinks.forEach(l=>l.classList.remove('active'));
+      const link = linkFor(en.target.id);
+      if(link) link.classList.add('active');
+    }
+  });
+},{ rootMargin:'-10% 0px -80% 0px', threshold:0 });
+
+document.querySelectorAll('section.article').forEach(s=>obs.observe(s));
+
+</script>
+</body>
+</html>
